@@ -113,6 +113,7 @@ fn parse_village_instances(
 
     let mut builder_hall = 0u32;
     let mut has_otto = false;
+    let mut has_bob_control = false;
     let mut bb_busy_builders = 0u32;
     let mut star_lab_lvl = 0u32;
     let mut clock_tower_lvl = 0u32;
@@ -155,6 +156,9 @@ fn parse_village_instances(
             }
             if item.data == 1000078 {
                 has_otto = true;
+            }
+            if item.data == 1000065 {
+                has_bob_control = true;
             }
             if item.data == 1000046 {
                 star_lab_lvl = star_lab_lvl.max(item.lvl);
@@ -208,14 +212,21 @@ fn parse_village_instances(
     }
 
     let total_builders = total_builders.max(1);
+    let busy_builders = busy_builders.min(total_builders);
     let idle_builders = total_builders.saturating_sub(busy_builders);
     let bb_total_builders = if builder_hall == 0 {
         0
-    } else if has_otto || builder_hall >= 6 {
-        2
     } else {
-        1
+        let mut count = 1; // Master Builder
+        if has_otto || builder_hall >= 6 {
+            count += 1;
+        }
+        if has_bob_control {
+            count += 1;
+        }
+        count.max(bb_busy_builders)
     };
+    let bb_busy_builders = bb_busy_builders.min(bb_total_builders);
 
     let mut catalog_items = Vec::new();
     for (id, (mut lvls, upgrading_count)) in grouped {
@@ -290,12 +301,29 @@ fn run_simulation(
         .map(|i| i.lvl)
         .unwrap_or(0);
     let has_otto = instances.iter().any(|i| i.id == 1000078);
+    let has_bob_control = instances.iter().any(|i| i.id == 1000065);
+    let bb_active_count = instances
+        .iter()
+        .filter(|i| {
+            i.busy_until.is_some()
+                && game
+                    .entities
+                    .get(&i.id.to_string())
+                    .map(|d| d.queue == "bb_builder")
+                    .unwrap_or(false)
+        })
+        .count();
     let num_bb_builders = if bh_lvl == 0 {
         0
-    } else if has_otto || bh_lvl >= 6 {
-        2
     } else {
-        1
+        let mut count = 1usize;
+        if has_otto || bh_lvl >= 6 {
+            count += 1;
+        }
+        if has_bob_control {
+            count += 1;
+        }
+        count.max(bb_active_count)
     };
 
     #[derive(Debug, Clone)]

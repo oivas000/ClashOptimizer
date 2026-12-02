@@ -306,35 +306,35 @@ export default function App() {
     <div class="min-h-screen flex flex-col">
       {/* Top Navbar */}
       <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/85 dark:bg-[#090d16]/85 border-b border-slate-200 dark:border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 py-2.5 min-[665px]:py-2 flex flex-col min-[665px]:flex-row min-[665px]:items-center justify-between gap-2 min-[665px]:gap-4">
           <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0">
               <Flame class="w-5 h-5 text-slate-950" />
             </div>
             <div class="min-w-0">
-              <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-baseline gap-2 truncate">
-                <span>ClashOptimizer</span>
-                <span class="hidden sm:inline text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex flex-row items-baseline gap-2 min-[665px]:max-[759px]:flex-col min-[665px]:max-[759px]:items-start min-[665px]:max-[759px]:gap-0">
+                <span class="leading-tight whitespace-nowrap">ClashOptimizer</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight whitespace-nowrap">
                   Clash of Clans
                 </span>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 hidden md:block">
+              <p class="text-xs text-slate-500 dark:text-slate-400 hidden lg:block">
                 Strategic Town Hall & Helper-Aware Upgrade Optimizer
               </p>
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center justify-between min-[665px]:justify-end gap-1.5 sm:gap-2 w-full min-[665px]:w-auto shrink-0">
             {/* GitHub Star Link */}
             <a
               href="https://github.com/oivas000/ClashOptimizer"
               target="_blank"
               rel="noopener noreferrer"
               title="Star ClashOptimizer on GitHub"
-              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
+              class="h-9 flex-1 min-[665px]:flex-none inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
             >
-              <Star class="w-4 h-4 text-amber-500 fill-amber-400" />
-              <span class="hidden sm:inline">GitHub</span>
+              <Star class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 fill-amber-400 shrink-0" />
+              <span>GitHub</span>
             </a>
             {/* Single-Icon Theme Switcher (cycles System -> Light -> Dark) */}
             <button
@@ -343,7 +343,7 @@ export default function App() {
               }
               title={`Theme: ${theme()} (click to switch)`}
               aria-label={`Theme: ${theme()}`}
-              class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+              class="h-9 w-9 shrink-0 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer transition-colors"
             >
               <Show when={theme() === 'system'}>
                 <Monitor class="w-4 h-4" />
@@ -361,18 +361,18 @@ export default function App() {
                 setPrefs((prev) => ({ ...DEFAULT_PREFS, village_scope: prev.village_scope }))
               }
               title="Reset Focus"
-              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              class="h-9 flex-1 min-[665px]:flex-none inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer transition-colors"
             >
-              <RotateCcw class="w-4 h-4" /> <span class="hidden sm:inline">Reset</span>
+              <RotateCcw class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> <span>Reset</span>
             </button>
             <button
               onClick={() => {
                 setDraftJson(villageJson());
                 setShowImport(true);
               }}
-              class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-sm font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-md shadow-amber-500/20 cursor-pointer"
+              class="h-9 flex-1 min-[665px]:flex-none inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-md shadow-amber-500/20 cursor-pointer transition-colors"
             >
-              <Upload class="w-4 h-4" /> <span>Import</span> <span class="hidden sm:inline">Village JSON</span>
+              <Upload class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> <span>Import</span> <span class="hidden min-[665px]:inline">Village JSON</span>
             </button>
           </div>
         </div>
@@ -390,8 +390,11 @@ export default function App() {
         <Show
           when={result()}
           fallback={
-            <div class="rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-12 text-center text-base text-slate-500 dark:text-slate-400">
-              Initializing Rust WASM optimizer...
+            <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-12 text-center shadow-sm">
+              <div class="inline-flex items-center gap-3 text-base font-semibold text-slate-700 dark:text-slate-200">
+                <span class="w-4 h-4 rounded-full border-2 border-amber-500 border-t-transparent animate-spin" />
+                Loading ClashOptimizer engine...
+              </div>
             </div>
           }
         >

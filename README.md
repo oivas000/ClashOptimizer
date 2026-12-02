@@ -2,8 +2,6 @@
 
 **Strategic Clash of Clans Upgrade Optimizer** powered by **Rust (WebAssembly)**, **Bun**, **SolidJS**, and **Tailwind CSS**.
 
-Live site: **[https://clashoptimizer.oivas000.tech](https://clashoptimizer.oivas000.tech)**
-
 ---
 
 ## Features
@@ -35,7 +33,7 @@ Live site: **[https://clashoptimizer.oivas000.tech](https://clashoptimizer.oivas
 
 - **Optimization Engine:** Rust + `wasm-bindgen` + `serde` (`rust-engine/`)
 - **Frontend:** Bun + Vite + SolidJS + Tailwind CSS v4 + `lucide-solid` (`web/`)
-- **Deployment:** GitHub Actions → GitHub Pages (`clashoptimizer.oivas000.tech`)
+- **Deployment:** GitHub Actions → GitHub Pages (`web/dist`)
 
 ---
 
@@ -73,9 +71,7 @@ Open `http://localhost:5173` in your browser and paste your in-game Clash of Cla
    ```
 2. **Enable GitHub Pages in Repository Settings:**
    - Go to **GitHub → Settings → Pages → Source** and select **GitHub Actions**.
-   - Set **Custom domain** to `clashoptimizer.oivas000.tech` (also included via `web/public/CNAME`) and enable **Enforce HTTPS**.
-3. **Configure DNS:**
-   - Add a `CNAME` record for `clashoptimizer` pointing to `oivas000.github.io`.
+   - Optionally set a **Custom domain** (via `web/public/CNAME`) and enable **Enforce HTTPS**.
 
 ---
 
