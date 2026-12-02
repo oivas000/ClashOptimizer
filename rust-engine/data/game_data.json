@@ -1,0 +1,330 @@
+{
+  "helpers": {
+    "93000000": { "name": "Builder's Apprentice", "role": "builder", "cooldown_sec": 82800, "active_sec": 3600, "max_lvl": 8 },
+    "93000001": { "name": "Lab Assistant", "role": "lab", "cooldown_sec": 82800, "active_sec": 3600, "max_lvl": 12 },
+    "93000002": { "name": "Alchemist", "role": "resource", "cooldown_sec": 82800, "active_sec": 0, "max_lvl": 7 }
+  },
+  "merges": [
+    {
+      "id": "super_wizard_tower",
+      "result_id": 1000095,
+      "result_name": "Super Wizard Tower",
+      "min_th": 18,
+      "cost": 29000000,
+      "resource": "gold",
+      "time_sec": 1123200,
+      "consumes": [{ "id": 1000011, "lvl": 17, "count": 2 }]
+    },
+    {
+      "id": "firecracker_tower",
+      "result_id": 1000099,
+      "result_name": "Firecracker Tower",
+      "min_th": 19,
+      "cost": 31000000,
+      "resource": "gold",
+      "time_sec": 1209600,
+      "consumes": [
+        { "id": 1000009, "lvl": 21, "count": 1 },
+        { "id": 1000067, "lvl": 7, "count": 1 }
+      ]
+    }
+  ],
+  "th_requirements": {
+    "18": {
+      "next_th": 19,
+      "th_upgrade_cost": 30000000,
+      "th_upgrade_resource": "gold",
+      "th_upgrade_time_sec": 1296000,
+      "required_merges": [
+        { "merge_id": "super_wizard_tower", "count": 2 }
+      ],
+      "required_buildings": [
+        { "id": 1000095, "min_lvl": 1, "count": 2 }
+      ]
+    },
+    "17": {
+      "next_th": 18,
+      "th_upgrade_cost": 26000000,
+      "th_upgrade_resource": "gold",
+      "th_upgrade_time_sec": 1209600,
+      "required_merges": [],
+      "required_buildings": []
+    }
+  },
+  "entities": {
+    "1000000": {
+      "name": "Army Camp",
+      "category": "other_building",
+      "queue": "builder",
+      "resource": "elixir",
+      "max_lvl_th18": 14,
+      "default_cost": 22000000,
+      "default_time_sec": 1036800,
+      "levels": {
+        "13": { "cost": 20000000, "time_sec": 950400, "req_th": 15 },
+        "14": { "cost": 24000000, "time_sec": 1123200, "req_th": 17 }
+      }
+    },
+    "1000001": {
+      "name": "Town Hall",
+      "category": "other_building",
+      "queue": "builder",
+      "resource": "gold",
+      "max_lvl_th18": 19,
+      "default_cost": 30000000,
+      "default_time_sec": 1296000,
+      "levels": {}
+    },
+    "1000002": { "name": "Elixir Collector", "category": "other_building", "queue": "builder", "resource": "gold", "max_lvl_th18": 17, "default_cost": 3500000, "default_time_sec": 259200, "levels": {} },
+    "1000003": {
+      "name": "Elixir Storage",
+      "category": "other_building",
+      "queue": "builder",
+      "resource": "gold",
+      "max_lvl_th18": 18,
+      "default_cost": 12000000,
+      "default_time_sec": 604800,
+      "levels": {
+        "16": { "cost": 10500000, "time_sec": 518400, "req_th": 15 },
+        "17": { "cost": 13500000, "time_sec": 691200, "req_th": 16 },
+        "18": { "cost": 17000000, "time_sec": 864000, "req_th": 17 }
+      }
+    },
+    "1000004": { "name": "Gold Mine", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 17, "default_cost": 3500000, "default_time_sec": 259200, "levels": {} },
+    "1000005": {
+      "name": "Gold Storage",
+      "category": "other_building",
+      "queue": "builder",
+      "resource": "elixir",
+      "max_lvl_th18": 18,
+      "default_cost": 12000000,
+      "default_time_sec": 604800,
+      "levels": {
+        "16": { "cost": 10500000, "time_sec": 518400, "req_th": 15 },
+        "17": { "cost": 13500000, "time_sec": 691200, "req_th": 16 },
+        "18": { "cost": 17000000, "time_sec": 864000, "req_th": 17 }
+      }
+    },
+    "1000006": { "name": "Barracks", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 18, "default_cost": 18000000, "default_time_sec": 864000, "levels": {} },
+    "1000007": { "name": "Laboratory", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 16, "default_cost": 20000000, "default_time_sec": 950400, "levels": {} },
+    "1000009": { "name": "Archer Tower", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 21, "default_cost": 14000000, "default_time_sec": 691200, "levels": {} },
+    "1000011": {
+      "name": "Wizard Tower",
+      "category": "defense",
+      "queue": "builder",
+      "resource": "gold",
+      "max_lvl_th18": 17,
+      "default_cost": 14000000,
+      "default_time_sec": 604800,
+      "levels": {
+        "2": { "cost": 200000, "time_sec": 14400, "req_th": 5 },
+        "3": { "cost": 400000, "time_sec": 28800, "req_th": 6 },
+        "4": { "cost": 600000, "time_sec": 43200, "req_th": 7 },
+        "5": { "cost": 1000000, "time_sec": 64800, "req_th": 8 },
+        "6": { "cost": 1400000, "time_sec": 86400, "req_th": 8 },
+        "7": { "cost": 2000000, "time_sec": 129600, "req_th": 9 },
+        "8": { "cost": 2800000, "time_sec": 172800, "req_th": 10 },
+        "9": { "cost": 3800000, "time_sec": 216000, "req_th": 10 },
+        "10": { "cost": 5000000, "time_sec": 259200, "req_th": 11 },
+        "11": { "cost": 6800000, "time_sec": 345600, "req_th": 12 },
+        "12": { "cost": 8800000, "time_sec": 432000, "req_th": 13 },
+        "13": { "cost": 11000000, "time_sec": 518400, "req_th": 13 },
+        "14": { "cost": 13500000, "time_sec": 604800, "req_th": 14 },
+        "15": { "cost": 16500000, "time_sec": 734400, "req_th": 15 },
+        "16": { "cost": 19500000, "time_sec": 864000, "req_th": 16 },
+        "17": { "cost": 22500000, "time_sec": 950400, "req_th": 17 }
+      }
+    },
+    "1000012": { "name": "Air Defense", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 15, "default_cost": 18000000, "default_time_sec": 864000, "levels": {} },
+    "1000013": { "name": "Mortar", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 17, "default_cost": 15000000, "default_time_sec": 777600, "levels": {} },
+    "1000014": {
+      "name": "Clan Castle",
+      "category": "other_building",
+      "queue": "builder",
+      "resource": "elixir",
+      "max_lvl_th18": 14,
+      "default_cost": 23000000,
+      "default_time_sec": 1123200,
+      "levels": {
+        "14": { "cost": 24000000, "time_sec": 1123200, "req_th": 17 }
+      }
+    },
+    "1000015": { "name": "Builder's Hut", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 8, "default_cost": 16000000, "default_time_sec": 777600, "levels": {} },
+    "1000019": { "name": "Hidden Tesla", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 16, "default_cost": 16000000, "default_time_sec": 777600, "levels": {} },
+    "1000020": { "name": "Spell Factory", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 9, "default_cost": 16000000, "default_time_sec": 777600, "levels": {} },
+    "1000021": { "name": "X-Bow", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 12, "default_cost": 19000000, "default_time_sec": 950400, "levels": {} },
+    "1000023": { "name": "Dark Elixir Drill", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 11, "default_cost": 6500000, "default_time_sec": 345600, "levels": {} },
+    "1000024": { "name": "Dark Elixir Storage", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 12, "default_cost": 15000000, "default_time_sec": 777600, "levels": {} },
+    "1000026": { "name": "Dark Barracks", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 12, "default_cost": 17000000, "default_time_sec": 864000, "levels": {} },
+    "1000027": { "name": "Inferno Tower", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 11, "default_cost": 20000000, "default_time_sec": 950400, "levels": {} },
+    "1000028": { "name": "Air Sweeper", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 7, "default_cost": 10000000, "default_time_sec": 518400, "levels": {} },
+    "1000029": { "name": "Dark Spell Factory", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 7, "default_cost": 15000000, "default_time_sec": 691200, "levels": {} },
+    "1000032": { "name": "Bomb Tower", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 12, "default_cost": 17000000, "default_time_sec": 864000, "levels": {} },
+    "1000059": { "name": "Workshop", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 8, "default_cost": 17000000, "default_time_sec": 777600, "levels": {} },
+    "1000067": { "name": "Scattershot", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 7, "default_cost": 22000000, "default_time_sec": 1036800, "levels": {} },
+    "1000068": {
+      "name": "Pet House",
+      "category": "other_building",
+      "queue": "builder",
+      "resource": "elixir",
+      "max_lvl_th18": 12,
+      "default_cost": 22000000,
+      "default_time_sec": 1036800,
+      "levels": {
+        "12": { "cost": 24000000, "time_sec": 1123200, "req_th": 18 }
+      }
+    },
+    "1000070": { "name": "Blacksmith", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 16000000, "default_time_sec": 777600, "levels": {} },
+    "1000071": {
+      "name": "Hero Hall",
+      "category": "other_building",
+      "queue": "builder",
+      "resource": "elixir",
+      "max_lvl_th18": 12,
+      "default_cost": 20000000,
+      "default_time_sec": 950400,
+      "levels": {
+        "10": { "cost": 17500000, "time_sec": 864000, "req_th": 16 },
+        "11": { "cost": 21000000, "time_sec": 950400, "req_th": 17 },
+        "12": { "cost": 25000000, "time_sec": 1123200, "req_th": 18 }
+      }
+    },
+    "1000072": { "name": "Spell Tower", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 4, "default_cost": 21000000, "default_time_sec": 950400, "levels": {} },
+    "1000077": { "name": "Monolith", "category": "defense", "queue": "builder", "resource": "dark_elixir", "max_lvl_th18": 5, "default_cost": 350000, "default_time_sec": 1123200, "levels": {} },
+    "1000079": { "name": "Multi-Gear Tower", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 3, "default_cost": 26000000, "default_time_sec": 1123200, "levels": {} },
+    "1000084": { "name": "Multi-Archer Tower", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 4, "default_cost": 25000000, "default_time_sec": 1123200, "levels": {} },
+    "1000085": { "name": "Ricochet Cannon", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 4, "default_cost": 25000000, "default_time_sec": 1123200, "levels": {} },
+    "1000086": { "name": "Revenge Tower", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 3, "default_cost": 26000000, "default_time_sec": 1123200, "levels": {} },
+    "1000089": { "name": "Firespitter", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 3, "default_cost": 26000000, "default_time_sec": 1123200, "levels": {} },
+    "1000095": {
+      "name": "Super Wizard Tower",
+      "category": "defense",
+      "queue": "builder",
+      "resource": "gold",
+      "max_lvl_th18": 2,
+      "default_cost": 30000000,
+      "default_time_sec": 1209600,
+      "levels": {
+        "2": { "cost": 30000000, "time_sec": 1209600, "req_th": 18 }
+      }
+    },
+    "1000106": { "name": "Squad Barracks", "category": "other_building", "queue": "builder", "resource": "elixir", "max_lvl_th18": 4, "default_cost": 18000000, "default_time_sec": 864000, "levels": {} },
+
+    "28000000": { "name": "Barbarian King", "category": "hero", "queue": "builder", "resource": "dark_elixir", "max_lvl_th18": 110, "default_cost": 220000, "default_time_sec": 518400, "levels": {} },
+    "28000001": { "name": "Archer Queen", "category": "hero", "queue": "builder", "resource": "dark_elixir", "max_lvl_th18": 110, "default_cost": 240000, "default_time_sec": 561600, "levels": {} },
+    "28000002": { "name": "Grand Warden", "category": "hero", "queue": "builder", "resource": "elixir", "max_lvl_th18": 85, "default_cost": 15000000, "default_time_sec": 518400, "levels": {} },
+    "28000004": { "name": "Royal Champion", "category": "hero", "queue": "builder", "resource": "dark_elixir", "max_lvl_th18": 55, "default_cost": 230000, "default_time_sec": 518400, "levels": {} },
+    "28000006": { "name": "Minion Prince", "category": "hero", "queue": "builder", "resource": "dark_elixir", "max_lvl_th18": 95, "default_cost": 210000, "default_time_sec": 518400, "levels": {} },
+    "28000007": { "name": "Dragon Duke", "category": "hero", "queue": "builder", "resource": "elixir", "max_lvl_th18": 25, "default_cost": 12000000, "default_time_sec": 432000, "levels": {} },
+
+    "4000005": { "name": "Balloon", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 12, "default_cost": 14000000, "default_time_sec": 604800, "levels": {} },
+    "4000008": { "name": "Dragon", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 12, "default_cost": 16000000, "default_time_sec": 777600, "levels": {} },
+    "4000059": { "name": "Electro Dragon", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 9, "default_cost": 20000000, "default_time_sec": 950400, "levels": {} },
+    "4000065": { "name": "Dragon Rider", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 6, "default_cost": 18000000, "default_time_sec": 864000, "levels": {} },
+    "4000082": { "name": "Headhunter", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 4, "default_cost": 220000, "default_time_sec": 604800, "levels": {} },
+    "4000097": { "name": "Apprentice Warden", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 5, "default_cost": 240000, "default_time_sec": 691200, "levels": {} },
+    "4000123": { "name": "Druid", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 6, "default_cost": 260000, "default_time_sec": 777600, "levels": {} },
+    "4000000": { "name": "Barbarian", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 13, "default_cost": 14000000, "default_time_sec": 604800, "levels": {} },
+    "4000001": { "name": "Archer", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 13, "default_cost": 14000000, "default_time_sec": 604800, "levels": {} },
+    "4000002": { "name": "Goblin", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 12000000, "default_time_sec": 518400, "levels": {} },
+    "4000003": { "name": "Giant", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 13, "default_cost": 14000000, "default_time_sec": 604800, "levels": {} },
+    "4000004": { "name": "Wall Breaker", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 13, "default_cost": 14000000, "default_time_sec": 604800, "levels": {} },
+    "4000006": { "name": "Wizard", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 13, "default_cost": 15000000, "default_time_sec": 691200, "levels": {} },
+    "4000007": { "name": "Healer", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 16000000, "default_time_sec": 777600, "levels": {} },
+    "4000009": { "name": "P.E.K.K.A", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 12, "default_cost": 16000000, "default_time_sec": 777600, "levels": {} },
+    "4000010": { "name": "Minion", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 13, "default_cost": 200000, "default_time_sec": 604800, "levels": {} },
+    "4000011": { "name": "Hog Rider", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 14, "default_cost": 240000, "default_time_sec": 691200, "levels": {} },
+    "4000012": { "name": "Valkyrie", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 11, "default_cost": 220000, "default_time_sec": 604800, "levels": {} },
+    "4000013": { "name": "Golem", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 14, "default_cost": 250000, "default_time_sec": 777600, "levels": {} },
+    "4000015": { "name": "Witch", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 7, "default_cost": 250000, "default_time_sec": 777600, "levels": {} },
+    "4000017": { "name": "Lava Hound", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 7, "default_cost": 250000, "default_time_sec": 777600, "levels": {} },
+    "4000022": { "name": "Bowler", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 8, "default_cost": 250000, "default_time_sec": 777600, "levels": {} },
+    "4000023": { "name": "Baby Dragon", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 16000000, "default_time_sec": 691200, "levels": {} },
+    "4000024": { "name": "Miner", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 16000000, "default_time_sec": 691200, "levels": {} },
+    "4000053": { "name": "Yeti", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 6, "default_cost": 18000000, "default_time_sec": 864000, "levels": {} },
+    "4000058": { "name": "Ice Golem", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 8, "default_cost": 240000, "default_time_sec": 691200, "levels": {} },
+
+    "26000000": { "name": "Lightning Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 12, "default_cost": 16000000, "default_time_sec": 691200, "levels": {} },
+    "26000001": { "name": "Healing Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 11, "default_cost": 16000000, "default_time_sec": 691200, "levels": {} },
+    "26000002": { "name": "Rage Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 7, "default_cost": 16000000, "default_time_sec": 691200, "levels": {} },
+    "26000003": { "name": "Jump Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 5, "default_cost": 14000000, "default_time_sec": 604800, "levels": {} },
+    "26000005": { "name": "Freeze Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 8, "default_cost": 16000000, "default_time_sec": 691200, "levels": {} },
+    "26000009": { "name": "Poison Spell", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 11, "default_cost": 220000, "default_time_sec": 604800, "levels": {} },
+    "26000010": { "name": "Earthquake Spell", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 6, "default_cost": 200000, "default_time_sec": 518400, "levels": {} },
+    "26000011": { "name": "Haste Spell", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 6, "default_cost": 200000, "default_time_sec": 518400, "levels": {} },
+    "26000016": { "name": "Clone Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 9, "default_cost": 17000000, "default_time_sec": 777600, "levels": {} },
+    "26000017": { "name": "Skeleton Spell", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 8, "default_cost": 210000, "default_time_sec": 604800, "levels": {} },
+    "26000028": { "name": "Bat Spell", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 7, "default_cost": 210000, "default_time_sec": 604800, "levels": {} },
+    "26000035": { "name": "Invisibility Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 5, "default_cost": 15000000, "default_time_sec": 604800, "levels": {} },
+    "26000053": { "name": "Recall Spell", "category": "troop", "queue": "lab", "resource": "elixir", "max_lvl_th18": 6, "default_cost": 16000000, "default_time_sec": 691200, "levels": {} },
+    "26000070": { "name": "Overgrowth Spell", "category": "troop", "queue": "lab", "resource": "dark_elixir", "max_lvl_th18": 4, "default_cost": 230000, "default_time_sec": 691200, "levels": {} },
+
+    "73000000": { "name": "L.A.S.S.I", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 15, "default_cost": 180000, "default_time_sec": 432000, "levels": {} },
+    "73000001": { "name": "Mighty Yak", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 15, "default_cost": 190000, "default_time_sec": 432000, "levels": {} },
+    "73000002": { "name": "Electro Owl", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 15, "default_cost": 200000, "default_time_sec": 432000, "levels": {} },
+    "73000003": { "name": "Unicorn", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 15, "default_cost": 210000, "default_time_sec": 518400, "levels": {} },
+    "73000004": { "name": "Phoenix", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 10, "default_cost": 230000, "default_time_sec": 518400, "levels": {} },
+    "73000007": { "name": "Poison Lizard", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 10, "default_cost": 210000, "default_time_sec": 518400, "levels": {} },
+    "73000008": { "name": "Diggy", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 15, "default_cost": 230000, "default_time_sec": 518400, "levels": {} },
+    "73000009": { "name": "Frosty", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 10, "default_cost": 220000, "default_time_sec": 518400, "levels": {} },
+    "73000010": { "name": "Spirit Fox", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 10, "default_cost": 250000, "default_time_sec": 604800, "levels": {} },
+    "73000011": { "name": "Angry Jelly", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 15, "default_cost": 250000, "default_time_sec": 604800, "levels": {} },
+    "73000016": { "name": "Sneezy", "category": "pet", "queue": "pet", "resource": "dark_elixir", "max_lvl_th18": 10, "default_cost": 260000, "default_time_sec": 604800, "levels": {} },
+
+    "1000034": { "name": "Builder Hall", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 4800000, "default_time_sec": 432000, "levels": {} },
+    "1000035": { "name": "BB Elixir Collector", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 1500000, "default_time_sec": 172800, "levels": {} },
+    "1000036": { "name": "BB Elixir Storage", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 2500000, "default_time_sec": 259200, "levels": {} },
+    "1000037": { "name": "BB Gold Mine", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 1500000, "default_time_sec": 172800, "levels": {} },
+    "1000038": { "name": "BB Gold Storage", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 2500000, "default_time_sec": 259200, "levels": {} },
+    "1000039": { "name": "Clock Tower", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3500000, "default_time_sec": 345600, "levels": {} },
+    "1000040": { "name": "Builder Barracks", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 12, "default_cost": 3200000, "default_time_sec": 345600, "levels": {} },
+    "1000041": { "name": "Double Cannon", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3400000, "default_time_sec": 345600, "levels": {} },
+    "1000043": { "name": "BB Hidden Tesla", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3400000, "default_time_sec": 345600, "levels": {} },
+    "1000044": { "name": "BB Cannon", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3200000, "default_time_sec": 345600, "levels": {} },
+    "1000045": { "name": "Multi Mortar", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3800000, "default_time_sec": 345600, "levels": {} },
+    "1000046": { "name": "Star Laboratory", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 3800000, "default_time_sec": 345600, "levels": {} },
+    "1000048": { "name": "BB Archer Tower", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3400000, "default_time_sec": 345600, "levels": {} },
+    "1000049": { "name": "Reinforcement Camp", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 1, "default_cost": 1000000, "default_time_sec": 86400, "levels": {} },
+    "1000050": { "name": "Firecrackers", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3200000, "default_time_sec": 345600, "levels": {} },
+    "1000051": { "name": "Guard Post", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3200000, "default_time_sec": 345600, "levels": {} },
+    "1000052": { "name": "Mega Tesla", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 4200000, "default_time_sec": 432000, "levels": {} },
+    "1000054": { "name": "Air Bombs", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3600000, "default_time_sec": 345600, "levels": {} },
+    "1000055": { "name": "Crusher", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3600000, "default_time_sec": 345600, "levels": {} },
+    "1000056": { "name": "Roaster", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 4000000, "default_time_sec": 432000, "levels": {} },
+    "1000057": { "name": "Giant Cannon", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 4000000, "default_time_sec": 432000, "levels": {} },
+    "1000058": { "name": "Gem Mine", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 10, "default_cost": 3000000, "default_time_sec": 259200, "levels": {} },
+    "1000063": { "name": "Lava Launcher", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 4200000, "default_time_sec": 432000, "levels": {} },
+    "1000065": { "name": "B.O.B Control", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 5, "default_cost": 3000000, "default_time_sec": 259200, "levels": {} },
+    "1000078": { "name": "O.T.T.O's Outpost", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 3500000, "default_time_sec": 345600, "levels": {} },
+    "1000081": { "name": "BB X-Bow", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 5, "default_cost": 4500000, "default_time_sec": 432000, "levels": {} },
+    "1000082": { "name": "Healing Hut", "village": "builder", "category": "other_building", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 5, "default_cost": 3200000, "default_time_sec": 345600, "levels": {} },
+
+    "28000003": { "name": "Battle Machine", "village": "builder", "category": "hero", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 35, "default_cost": 3800000, "default_time_sec": 345600, "levels": {} },
+    "28000005": { "name": "Battle Copter", "village": "builder", "category": "hero", "queue": "bb_builder", "resource": "elixir", "max_lvl_th18": 35, "default_cost": 3800000, "default_time_sec": 345600, "levels": {} },
+
+    "4000031": { "name": "Raged Barbarian", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 2800000, "default_time_sec": 259200, "levels": {} },
+    "4000032": { "name": "Sneaky Archer", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 2800000, "default_time_sec": 259200, "levels": {} },
+    "4000033": { "name": "Beta Minion", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 2800000, "default_time_sec": 259200, "levels": {} },
+    "4000034": { "name": "Boxer Giant", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 3000000, "default_time_sec": 259200, "levels": {} },
+    "4000035": { "name": "Bomber", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 3000000, "default_time_sec": 259200, "levels": {} },
+    "4000036": { "name": "Power P.E.K.K.A", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 3600000, "default_time_sec": 345600, "levels": {} },
+    "4000037": { "name": "Cannon Cart", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 3400000, "default_time_sec": 345600, "levels": {} },
+    "4000038": { "name": "Drop Ship", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 3400000, "default_time_sec": 345600, "levels": {} },
+    "4000041": { "name": "BB Baby Dragon", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 3600000, "default_time_sec": 345600, "levels": {} },
+    "4000042": { "name": "Night Witch", "village": "builder", "category": "troop", "queue": "bb_lab", "resource": "elixir", "max_lvl_th18": 20, "default_cost": 3800000, "default_time_sec": 345600, "levels": {} },
+
+    "12000000": { "name": "Bomb", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 13, "default_cost": 4500000, "default_time_sec": 259200, "levels": {} },
+    "12000001": { "name": "Spring Trap", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 5, "default_cost": 2500000, "default_time_sec": 172800, "levels": {} },
+    "12000002": { "name": "Giant Bomb", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 11, "default_cost": 7500000, "default_time_sec": 345600, "levels": {} },
+    "12000005": { "name": "Air Bomb", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 12, "default_cost": 6500000, "default_time_sec": 345600, "levels": {} },
+    "12000006": { "name": "Seeking Air Mine", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 7, "default_cost": 8000000, "default_time_sec": 432000, "levels": {} },
+    "12000008": { "name": "Skeleton Trap", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 4, "default_cost": 3000000, "default_time_sec": 172800, "levels": {} },
+    "12000016": { "name": "Tornado Trap", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 3, "default_cost": 4000000, "default_time_sec": 259200, "levels": {} },
+    "12000020": { "name": "Giga Bomb", "village": "home", "category": "defense", "queue": "builder", "resource": "gold", "max_lvl_th18": 3, "default_cost": 12000000, "default_time_sec": 518400, "levels": {} },
+
+    "12000010": { "name": "BB Spring Trap", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 5, "default_cost": 1200000, "default_time_sec": 172800, "levels": {} },
+    "12000011": { "name": "Push Trap", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 1500000, "default_time_sec": 172800, "levels": {} },
+    "12000013": { "name": "Mine", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 1800000, "default_time_sec": 172800, "levels": {} },
+    "12000014": { "name": "Mega Mine", "village": "builder", "category": "defense", "queue": "bb_builder", "resource": "gold", "max_lvl_th18": 10, "default_cost": 2200000, "default_time_sec": 259200, "levels": {} }
+  }
+}

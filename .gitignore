@@ -1,0 +1,13 @@
+# Rust build artifacts
+rust-engine/target/
+**/*.rs.bk
+
+# Node / Bun / Vite
+web/node_modules/
+web/dist/
+web/.vite/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
