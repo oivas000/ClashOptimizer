@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import { Swords, Crown, PawPrint, Shield, Building2, Moon, Download, Upload } from 'lucide-solid';
 import type { CatalogItemStatus, PriorityTier, UserPreferences, VillageScope } from '../types';
 import { buildExportFilename, downloadTextFile, minutesToTimeInput, timeInputToMinutes } from '../utils/format';
@@ -44,8 +44,23 @@ export function FocusSelector(props: Props) {
   const visibleTabs = () =>
     effectiveVillage() === 'builder' ? TABS.filter((t) => t.key !== 'pet') : TABS;
 
-  const filteredItems = () =>
-    props.items.filter((i) => i.village === effectiveVillage() && i.category === activeTab());
+  const itemMap = createMemo(() => {
+    const map = new Map<number, CatalogItemStatus>();
+    for (const i of props.items) map.set(i.id, i);
+    return map;
+  });
+
+  // Key by primitive ID + equality check so clicking Focus/Norm/Skip never remounts cards or resets scroll
+  const filteredItemIds = createMemo(
+    () =>
+      props.items
+        .filter((i) => i.village === effectiveVillage() && i.category === activeTab())
+        .map((i) => i.id),
+    undefined,
+    {
+      equals: (a, b) => a.length === b.length && a.every((v, i) => v === b[i]),
+    }
+  );
 
   const getTier = (id: number): PriorityTier => props.prefs.focus[String(id)] ?? 'normal';
 
@@ -244,23 +259,13 @@ export function FocusSelector(props: Props) {
         <div class="flex items-center gap-1.5 text-sm">
           <span class="text-slate-500 mr-1">Tab bulk:</span>
           <button
-            onClick={() =>
-              props.onBulkTier(
-                filteredItems().map((i) => i.id),
-                'normal'
-              )
-            }
+            onClick={() => props.onBulkTier(filteredItemIds(), 'normal')}
             class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer"
           >
             All Normal
           </button>
           <button
-            onClick={() =>
-              props.onBulkTier(
-                filteredItems().map((i) => i.id),
-                'skip'
-              )
-            }
+            onClick={() => props.onBulkTier(filteredItemIds(), 'skip')}
             class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer"
           >
             Skip All
@@ -270,19 +275,21 @@ export function FocusSelector(props: Props) {
 
       {/* Item Grid */}
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1">
-        <For each={filteredItems()}>
-          {(item) => {
-            const tier = () => getTier(item.id);
+        <For each={filteredItemIds()}>
+          {(id) => {
+            const item = () => itemMap().get(id)!;
+            const tier = () => getTier(id);
             const lvlSummary = () => {
-              const unique = [...new Set(item.levels)];
-              return unique.length === 1 ? `Lv ${unique[0]}` : `Lv ${item.levels.join(', ')}`;
+              const lvls = item().levels;
+              const unique = [...new Set(lvls)];
+              return unique.length === 1 ? `Lv ${unique[0]}` : `Lv ${lvls.join(', ')}`;
             };
             return (
               <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800/90 px-3 py-2.5">
                 <div class="min-w-0">
-                  <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">{item.name}</div>
+                  <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">{item().name}</div>
                   <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
-                    {lvlSummary()} <span class="text-slate-400 dark:text-slate-600">/ {item.max_lvl}</span>
+                    {lvlSummary()} <span class="text-slate-400 dark:text-slate-600">/ {item().max_lvl}</span>
                   </div>
                 </div>
                 <div class="flex rounded-lg bg-slate-200/80 dark:bg-slate-900 p-0.5 border border-slate-300 dark:border-slate-800 shrink-0">
@@ -296,7 +303,8 @@ export function FocusSelector(props: Props) {
                           : 'bg-slate-700 text-white';
                     return (
                       <button
-                        onClick={() => props.onSetTier(item.id, t)}
+                        type="button"
+                        onClick={() => props.onSetTier(id, t)}
                         class={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                           tier() === t ? activeClass : 'text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
                         }`}

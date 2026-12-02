@@ -12,33 +12,148 @@ type ThemeMode = 'system' | 'light' | 'dark';
 
 const DEFAULT_PREFS: UserPreferences = {
   focus: {
-    '1000000': 'must_max', // Army Camp
-    '1000014': 'must_max', // Clan Castle
-    '28000001': 'must_max', // Archer Queen
-    '28000002': 'must_max', // Grand Warden
-    '28000004': 'must_max', // Royal Champion
-    '28000006': 'must_max', // Minion Prince
-    '4000059': 'must_max', // Electro Dragon
-    '4000008': 'must_max', // Dragon
-    '26000002': 'must_max', // Rage Spell
-    '26000005': 'must_max', // Freeze Spell
-    '73000010': 'must_max', // Spirit Fox
-    '73000004': 'must_max', // Phoenix
-    '73000008': 'must_max', // Diggy
+    '1000000': 'normal',
+    '1000001': 'must_max',
+    '1000002': 'skip',
+    '1000003': 'normal',
+    '1000004': 'skip',
+    '1000005': 'normal',
+    '1000006': 'skip',
+    '1000007': 'skip',
+    '1000009': 'skip',
+    '1000011': 'normal',
+    '1000012': 'skip',
+    '1000013': 'skip',
+    '1000014': 'skip',
+    '1000015': 'skip',
+    '1000019': 'skip',
+    '1000020': 'skip',
+    '1000021': 'skip',
+    '1000023': 'skip',
+    '1000024': 'normal',
+    '1000026': 'skip',
+    '1000027': 'skip',
+    '1000028': 'skip',
+    '1000029': 'skip',
+    '1000032': 'skip',
+    '1000040': 'skip',
+    '1000041': 'normal',
+    '1000043': 'normal',
+    '1000044': 'normal',
+    '1000045': 'normal',
+    '1000048': 'normal',
+    '1000050': 'normal',
+    '1000051': 'normal',
+    '1000054': 'normal',
+    '1000055': 'normal',
+    '1000056': 'normal',
+    '1000058': 'normal',
+    '1000059': 'skip',
+    '1000067': 'skip',
+    '1000068': 'skip',
+    '1000070': 'skip',
+    '1000071': 'skip',
+    '1000072': 'skip',
+    '1000077': 'skip',
+    '1000079': 'skip',
+    '1000081': 'normal',
+    '1000084': 'skip',
+    '1000085': 'skip',
+    '1000086': 'skip',
+    '1000089': 'skip',
+    '1000106': 'skip',
+    '4000000': 'skip',
+    '4000001': 'skip',
+    '4000002': 'skip',
+    '4000003': 'skip',
+    '4000004': 'skip',
+    '4000005': 'skip',
+    '4000006': 'skip',
+    '4000007': 'skip',
+    '4000008': 'skip',
+    '4000009': 'skip',
+    '4000010': 'skip',
+    '4000011': 'skip',
+    '4000012': 'skip',
+    '4000013': 'skip',
+    '4000015': 'skip',
+    '4000017': 'skip',
+    '4000022': 'skip',
+    '4000023': 'skip',
+    '4000024': 'skip',
+    '4000031': 'skip',
+    '4000032': 'must_max',
+    '4000033': 'skip',
+    '4000034': 'skip',
+    '4000035': 'skip',
+    '4000036': 'skip',
+    '4000037': 'skip',
+    '4000038': 'must_max',
+    '4000041': 'skip',
+    '4000042': 'skip',
+    '4000053': 'skip',
+    '4000058': 'skip',
+    '4000059': 'normal',
+    '4000065': 'normal',
+    '4000082': 'skip',
+    '4000097': 'skip',
+    '4000123': 'skip',
+    '12000000': 'skip',
+    '12000001': 'skip',
+    '12000002': 'skip',
+    '12000005': 'skip',
+    '12000006': 'skip',
+    '12000008': 'skip',
+    '12000016': 'skip',
+    '12000020': 'skip',
+    '26000000': 'skip',
+    '26000001': 'normal',
+    '26000002': 'skip',
+    '26000003': 'skip',
+    '26000005': 'normal',
+    '26000009': 'skip',
+    '26000010': 'skip',
+    '26000011': 'skip',
+    '26000016': 'skip',
+    '26000017': 'skip',
+    '26000028': 'skip',
+    '26000035': 'skip',
+    '26000053': 'skip',
+    '26000070': 'skip',
+    '28000000': 'skip',
+    '28000001': 'normal',
+    '28000002': 'normal',
+    '28000003': 'must_max',
+    '28000004': 'normal',
+    '28000005': 'must_max',
+    '28000006': 'skip',
+    '28000007': 'normal',
+    '73000000': 'skip',
+    '73000001': 'skip',
+    '73000002': 'skip',
+    '73000003': 'skip',
+    '73000004': 'normal',
+    '73000007': 'skip',
+    '73000008': 'skip',
+    '73000009': 'skip',
+    '73000010': 'normal',
+    '73000011': 'skip',
+    '73000016': 'normal',
   },
   gold_pass_discount: 0,
   rush_mode_enabled: false,
   cwl_hero_freeze: false,
   horizon_days: 90,
   sleep_enabled: true,
-  sleep_start_min: 23 * 60,
-  sleep_end_min: 7 * 60,
+  sleep_start_min: 1380,
+  sleep_end_min: 360,
   village_scope: 'both',
 };
 
-const PREFS_STORAGE_KEY = 'clashforge_prefs_v1';
+const PREFS_STORAGE_KEY = 'clashoptimizer_prefs_v1';
 const VILLAGE_STORAGE_KEY = 'clashforge_village_v3';
 const THEME_STORAGE_KEY = 'clashforge_theme_v1';
+const ONBOARDED_STORAGE_KEY = 'clashoptimizer_onboarded_v1';
 
 function loadCachedPrefs(): UserPreferences {
   try {
@@ -84,6 +199,21 @@ export default function App() {
   onMount(async () => {
     await init();
     setWasmReady(true);
+
+    // Prompt first-time users to import their own village JSON after 3 seconds
+    try {
+      const hasImportedOrSeen =
+        localStorage.getItem(ONBOARDED_STORAGE_KEY) === '1' ||
+        (localStorage.getItem(VILLAGE_STORAGE_KEY) !== null &&
+          localStorage.getItem(VILLAGE_STORAGE_KEY) !== SAMPLE_VILLAGE_JSON);
+      if (!hasImportedOrSeen) {
+        const timer = window.setTimeout(() => {
+          setDraftJson('');
+          setShowImport(true);
+        }, 3000);
+        onCleanup(() => window.clearTimeout(timer));
+      }
+    } catch {}
   });
 
   // Theme application (system default + user override)
@@ -153,8 +283,22 @@ export default function App() {
     setPrefs((prev) => ({ ...prev, ...patch }));
   };
 
+  const markOnboarded = () => {
+    try {
+      localStorage.setItem(ONBOARDED_STORAGE_KEY, '1');
+    } catch {}
+  };
+
+  const closeImportModal = () => {
+    markOnboarded();
+    setShowImport(false);
+  };
+
   const applyImportedJson = () => {
-    setVillageJson(draftJson());
+    markOnboarded();
+    if (draftJson().trim()) {
+      setVillageJson(draftJson());
+    }
     setShowImport(false);
   };
 
@@ -168,8 +312,11 @@ export default function App() {
               <Flame class="w-5 h-5 text-slate-950" />
             </div>
             <div class="min-w-0">
-              <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
-                ClashOptimizer
+              <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-baseline gap-2 truncate">
+                <span>ClashOptimizer</span>
+                <span class="hidden sm:inline text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Clash of Clans
+                </span>
               </div>
               <p class="text-xs text-slate-500 dark:text-slate-400 hidden md:block">
                 Strategic Town Hall & Helper-Aware Upgrade Optimizer
@@ -317,27 +464,43 @@ export default function App() {
         <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Paste In-Game Village Export JSON</h3>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Import Your Village Export JSON</h3>
               <button
-                onClick={() => setShowImport(false)}
+                onClick={closeImportModal}
                 class="text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
               >
                 Close
               </button>
             </div>
+
+            <div class="rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1">
+              <div class="font-bold text-amber-800 dark:text-amber-300">How to get your Village JSON:</div>
+              <ol class="list-decimal list-inside space-y-0.5">
+                <li>
+                  Open <strong>Clash of Clans</strong> → <strong>Settings (Gear)</strong> → <strong>More Settings</strong>.
+                </li>
+                <li>
+                  Scroll down to <strong>Data Export</strong> and tap <strong>Copy</strong>.
+                </li>
+                <li>
+                  Paste the copied JSON below and click <strong>Analyze Village</strong>.
+                </li>
+              </ol>
+            </div>
+
             <textarea
               value={draftJson()}
               onInput={(e) => setDraftJson(e.currentTarget.value)}
-              rows={12}
+              rows={10}
               class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 p-3 text-sm font-mono text-slate-900 dark:text-slate-200 focus:outline-none focus:border-amber-500"
-              placeholder='{"tag":"#...","buildings":[...]}'
+              placeholder='Paste your Clash of Clans export JSON here, e.g. {"tag":"#...","buildings":[...]}'
             />
             <div class="flex justify-end gap-2">
               <button
-                onClick={() => setShowImport(false)}
+                onClick={closeImportModal}
                 class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer"
               >
-                Cancel
+                Use Sample Instead
               </button>
               <button
                 onClick={applyImportedJson}

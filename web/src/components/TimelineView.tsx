@@ -418,61 +418,61 @@ export function TimelineView(props: Props) {
 
       {/* GANTT VIEW */}
       <Show when={view() === 'gantt'}>
-        <div class="overflow-x-auto relative">
-          <div class="flex min-w-full w-max">
-            {/* Sticky Left Lane Column */}
-            <div class="w-32 sm:w-44 shrink-0 sticky left-0 z-20 bg-slate-50 dark:bg-[#121723] border-r border-slate-200 dark:border-slate-800/90 shadow-md dark:shadow-lg dark:shadow-black/40">
-              <div
-                class={`${
-                  isCompactZoom() ? 'h-9' : 'h-13'
-                } border-b border-slate-200 dark:border-slate-800/90 px-2.5 sm:px-3 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500`}
-              >
-                Queue
-              </div>
-
-              <For each={lanes()}>
-                {(lane) => {
-                  const meta = () => laneMeta(lane);
-                  return (
-                    <div class="h-13 border-b border-slate-200/80 dark:border-slate-800/60 px-2.5 sm:px-3 flex items-center gap-2 sm:gap-2.5">
-                      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center shrink-0">
-                        <Show when={meta().icon === 'builder'}>
-                          <Hammer class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 dark:text-amber-400" />
-                        </Show>
-                        <Show when={meta().icon === 'lab'}>
-                          <FlaskConical class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-fuchsia-600 dark:text-fuchsia-400" />
-                        </Show>
-                        <Show when={meta().icon === 'pet'}>
-                          <PawPrint class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-600 dark:text-cyan-400" />
-                        </Show>
-                        <Show when={meta().icon === 'clock'}>
-                          <Clock class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-600 dark:text-teal-400" />
-                        </Show>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                          {lane.replace('Builder ', 'Builder #')}
-                        </div>
-                        <span
-                          class={`inline-block mt-0.5 px-1.5 py-0 rounded text-[10px] font-bold tracking-wider border ${
-                            meta().icon !== 'builder'
-                              ? 'bg-slate-200 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
-                              : meta().working
-                                ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30'
-                                : 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30'
-                          }`}
-                        >
-                          {meta().sub}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                }}
-              </For>
+        <div class="flex">
+          {/* Fixed Left Lane Column (scrollbar starts after this column) */}
+          <div class="w-32 sm:w-44 shrink-0 z-20 bg-slate-50 dark:bg-[#121723] border-r border-slate-200 dark:border-slate-800/90 shadow-md dark:shadow-lg dark:shadow-black/40">
+            <div
+              class={`${
+                isCompactZoom() ? 'h-9' : 'h-13'
+              } border-b border-slate-200 dark:border-slate-800/90 px-2.5 sm:px-3 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500`}
+            >
+              Queue
             </div>
 
-            {/* Scrollable Timeline Canvas */}
-            <div class="relative flex-none" style={{ width: `${canvasWidthPx()}px` }}>
+            <For each={lanes()}>
+              {(lane) => {
+                const meta = () => laneMeta(lane);
+                return (
+                  <div class="h-13 border-b border-slate-200/80 dark:border-slate-800/60 px-2.5 sm:px-3 flex items-center gap-2 sm:gap-2.5">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center shrink-0">
+                      <Show when={meta().icon === 'builder'}>
+                        <Hammer class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 dark:text-amber-400" />
+                      </Show>
+                      <Show when={meta().icon === 'lab'}>
+                        <FlaskConical class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-fuchsia-600 dark:text-fuchsia-400" />
+                      </Show>
+                      <Show when={meta().icon === 'pet'}>
+                        <PawPrint class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-600 dark:text-cyan-400" />
+                      </Show>
+                      <Show when={meta().icon === 'clock'}>
+                        <Clock class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-600 dark:text-teal-400" />
+                      </Show>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                        {lane.replace('Builder ', 'Builder #')}
+                      </div>
+                      <span
+                        class={`inline-block mt-0.5 px-1.5 py-0 rounded text-[10px] font-bold tracking-wider border ${
+                          meta().icon !== 'builder'
+                            ? 'bg-slate-200 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                            : meta().working
+                              ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30'
+                              : 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30'
+                        }`}
+                      >
+                        {meta().sub}
+                      </span>
+                    </div>
+                  </div>
+                );
+              }}
+            </For>
+          </div>
+
+          {/* Scrollable Timeline Canvas */}
+          <div class="flex-1 min-w-0 overflow-x-auto relative">
+            <div class="relative" style={{ width: `${canvasWidthPx()}px` }}>
               {/* Calendar Date Ruler (reduces details when zoomed out > 2 weeks) */}
               <div
                 class={`${
