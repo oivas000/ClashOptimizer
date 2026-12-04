@@ -50,6 +50,19 @@ jobs:
           bunx tsc --noEmit
           bun run build
 
+      - name: Upload dist for Cloudflare Pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+          retention-days: 1
+
+      - name: Disable search indexing on GitHub Pages
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > web/dist/robots.txt
+          rm -f web/dist/sitemap.xml
+          sed -i 's/<meta name="robots" content="index, follow" \/>/<meta name="robots" content="noindex, nofollow" \/>/' web/dist/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -57,13 +70,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
-
-      - name: Upload dist for Cloudflare Pages
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-dist
-          path: web/dist
-          retention-days: 1
 
   deploy:
     environment:

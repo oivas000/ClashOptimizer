@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clashoptimizer.oivas000.tech/sitemap.xml
+Sitemap: https://clashoptimizer.pages.dev/sitemap.xml
